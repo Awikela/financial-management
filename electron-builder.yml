@@ -1,0 +1,23 @@
+appId: com.local.expensetracker
+productName: Expense Tracker
+directories:
+  output: release
+files:
+  - out/**/*
+  - package.json
+win:
+  icon: resources/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: ExpenseTracker-${version}-setup.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Трекер расходов
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico

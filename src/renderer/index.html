@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Трекер расходов</title>
+    <script>
+      // Тема применяется до отрисовки, чтобы не было белой вспышки.
+      ;(function () {
+        var mode = 'auto'
+        try {
+          var saved = localStorage.getItem('expense-theme')
+          if (saved === 'light' || saved === 'dark' || saved === 'auto') {
+            mode = saved
+          }
+        } catch (error) {
+          /* localStorage может быть недоступен — тогда тема Windows. */
+        }
+        var dark =
+          mode === 'dark' ||
+          (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
